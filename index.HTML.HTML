@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#142b45">
+<title>MEDICAL DEPARTMENT | หน่วยงานแพทย์</title>
+<style>
+:root{--navy:#142b45;--blue:#24577a;--sky:#5b9bc4;--ink:#263545;--muted:#718096;--bg:#f1f4f7;--line:#dfe6ed;--white:#fff;--shadow:0 12px 34px rgba(20,43,69,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.7}
+button{font:inherit}.topbar{background:var(--navy);color:white;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #0b1c2d22}
+.navwrap{max-width:1160px;margin:auto;padding:12px 22px;display:flex;align-items:center;gap:16px}.brand{display:flex;align-items:center;gap:11px;color:white;text-decoration:none;min-width:0}.logo{width:43px;height:43px;border:1px solid #ffffff55;border-radius:12px;display:grid;place-items:center;background:#ffffff12;flex:none}.logo svg{width:26px;height:26px}.brand strong{display:block;font-size:14px;letter-spacing:1.1px;line-height:1.3}.brand small{display:block;color:#c4d5e4;font-size:10px;letter-spacing:1.5px}
+nav{margin-left:auto;display:flex;gap:4px;align-items:center}nav button,.mobile-toggle{border:0;background:transparent;color:#dce8f1;padding:9px 11px;border-radius:8px;cursor:pointer;font-size:13px}nav button:hover,nav button.active{background:#ffffff18;color:white}.mobile-toggle{display:none;border:1px solid #ffffff44;font-size:20px}
+main{max-width:1160px;margin:auto;padding:26px 22px 56px}.page{display:none;animation:fade .22s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(115deg,#142b45,#24577a 68%,#397ca3);color:white;border-radius:20px;padding:48px 42px;position:relative;overflow:hidden;box-shadow:var(--shadow);min-height:280px;display:flex;align-items:center}.hero:after{content:"✚";position:absolute;right:7%;top:-55px;font-size:300px;color:#ffffff0b;line-height:1}.hero-content{position:relative;z-index:1;max-width:640px}.eyebrow{font-size:11px;letter-spacing:2.5px;color:#c6dfef;font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:12px 0}.hero p{color:#e0eaf2;max-width:580px;margin:0 0 22px}.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;font-weight:650;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.btn:hover{filter:brightness(1.1)}.btn.light{background:white;color:var(--navy)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--blue)}.btn.small{padding:7px 11px;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:30px 0 15px}.section-head h2{margin:0;color:var(--navy);font-size:21px}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 4px 16px #142b4508}.card h3{margin:8px 0 5px;color:var(--navy);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.iconbox{width:42px;height:42px;border-radius:12px;background:#eaf2f8;color:var(--blue);display:grid;place-items:center;font-size:21px}.notice{border-left:4px solid var(--sky);background:white;padding:16px 18px;border-radius:10px;margin-bottom:11px;box-shadow:0 3px 12px #142b4508}.notice small{color:var(--muted)}.notice h3{margin:3px 0;color:var(--navy);font-size:16px}.notice p{margin:0;color:#586779;font-size:14px}
+.page-title{background:white;border:1px solid var(--line);border-radius:16px;padding:25px 28px;margin-bottom:20px}.page-title .eyebrow{color:var(--sky)}.page-title h1{margin:4px 0;color:var(--navy);font-size:29px}.page-title p{margin:0;color:var(--muted)}
+.content-card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:14px}.content-card h2{font-size:18px;color:var(--navy);margin:0 0 10px}.content-card h3{font-size:15px;color:var(--blue);margin:14px 0 4px}.content-card p,.content-card li{font-size:14px;color:#526173}.content-card ul{padding-left:22px;margin:6px 0}.tag{display:inline-block;background:#eaf2f8;color:#24577a;padding:3px 9px;border-radius:30px;font-size:11px;font-weight:700}
+.staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.staff{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;text-align:center}.avatar{width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:#eaf2f8;color:var(--blue);display:grid;place-items:center;font-size:25px}.staff h3{margin:0;color:var(--navy);font-size:16px}.staff p{margin:3px 0;color:var(--muted);font-size:13px}
+
+footer{background:var(--navy);color:#dce8f1;text-align:center;padding:25px 15px;font-size:12px}footer strong{letter-spacing:1px}footer p{margin:4px 0;color:#b9cbd9}
+.empty{padding:20px;border:1px dashed #cbd7e1;border-radius:12px;color:var(--muted);background:#ffffffaa;font-size:14px}
+@media(max-width:850px){nav{gap:0}nav button{padding:8px 7px;font-size:12px}.grid{grid-template-columns:repeat(2,1fr)}.staff-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.navwrap{padding:10px 15px}.mobile-toggle{display:block;margin-left:auto}nav{display:none;position:absolute;top:66px;left:0;right:0;background:var(--navy);padding:10px 14px 16px;box-shadow:0 12px 18px #0b1c2d22;flex-direction:column;align-items:stretch}nav.open{display:flex}nav button{text-align:left;padding:11px 13px;font-size:14px}.brand strong{font-size:12px}.brand small{font-size:9px}main{padding:17px 14px 40px}.hero{padding:34px 23px;min-height:300px}.hero:after{right:-40px;top:10px;font-size:220px}.grid,.staff-grid{grid-template-columns:1fr 1fr}.card{padding:16px}.page-title{padding:20px}.page-title h1{font-size:24px}.section-head{align-items:start;flex-direction:column}}
+@media(max-width:390px){.grid,.staff-grid{grid-template-columns:1fr}.hero h1{font-size:30px}}
+
+/* MEDICAL MODERN HERO */
+.hero {
+ position: relative;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 30px;
+ overflow: hidden;
+ background: linear-gradient(120deg,#102d49,#1d5278,#3286a8);
+}
+
+.hero-content {
+ position: relative;
+ z-index: 2;
+ max-width: 650px;
+}
+
+.hero-subtitle {
+ font-size: 19px;
+ font-weight: 700;
+ color: #ffffff;
+ margin: 18px 0 8px;
+}
+
+.hero-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 12px;
+ margin-top: 22px;
+}
+
+.hero-outline {
+ background: transparent;
+ color: white;
+ border: 1px solid #ffffff88;
+}
+
+.hero-visual {
+ position: relative;
+ width: 300px;
+ height: 280px;
+ flex-shrink: 0;
+ display: grid;
+ place-items: center;
+}
+
+.hero-orbit {
+ position: absolute;
+ width: 240px;
+ height: 240px;
+ border: 1px solid #ffffff55;
+ border-radius: 50%;
+ box-shadow: 0 0 60px #72d8ff44;
+}
+
+.hero-cross {
+ font-size: 150px;
+ font-weight: 300;
+ color: #ffffff25;
+}
+
+.hero-label {
+ position: absolute;
+ bottom: 5px;
+ color: #d9f3ff;
+ font-size: 9px;
+ letter-spacing: 2px;
+ white-space: nowrap;
+}
+
+@media(max-width:680px) {
+ .hero-visual {
+  display: none;
+ }
+}
+
+/* FIX HERO LAYOUT */
+.hero {
+ display: flex !important;
+ flex-direction: row !important;
+ flex-wrap: nowrap !important;
+ align-items: center !important;
+ justify-content: space-between !important;
+ gap: 30px !important;
+}
+
+.hero-content {
+ flex: 1 1 auto;
+ min-width: 0;
+}
+
+.hero-visual {
+ display: grid !important;
+ flex: 0 0 300px;
+ width: 300px;
+ height: 280px;
+ place-items: center;
+}
+
+@media (max-width: 680px) {
+ .hero {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+ }
+ .hero-visual {
+  display: none !important;
+ }
+}
+
+/* STAFF AVATAR IMAGES */
+.avatar{overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="navwrap">
+  <a class="brand" href="#" onclick="showPage('home');return false">
+   <span class="logo"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7V2Z" fill="white"/></svg></span>
+   <span><strong>MEDICAL DEPARTMENT</strong><small>OFFICIAL COMMUNITY WEBSITE</small></span>
+  </a>
+
+  <button class="mobile-toggle" aria-label="เปิดเมนู" onclick="toggleMenu()">☰</button>
+
+  <nav id="mainNav">
+   <button class="active" data-page="home" onclick="showPage('home')">หน้าแรก</button>
+   <button data-page="rules-doctor" onclick="showPage('rules-doctor')">กฎระเบียบแพทย์</button>
+   <button data-page="rules-citizen" onclick="showPage('rules-citizen')">กฎระเบียบประชาชน</button>
+   <button data-page="guide" onclick="showPage('guide')">คู่มือการรักษา</button>
+   <button data-page="staff" onclick="showPage('staff')">บุคลากร</button>
+  </nav>
+ </div>
+</header>
+<main>
+
+<section class="page active" id="home">
+
+ <div class="hero">
+  
+ <div class="hero-content">
+  <div class="eyebrow">MEDICAL DEPARTMENT • OFFICIAL WEBSITE</div>
+
+  <h1>MEDICAL<br>DEPARTMENT</h1>
+
+  <p class="hero-subtitle">
+   ยินดีต้อนรับเข้าสู่เว็บไซต์หน่วยงานแพทย์
+  </p>
+
+  <p>
+   ศูนย์กลางข้อมูลข่าวสาร การรักษา และการปฏิบัติงาน
+   เพื่อยกระดับการให้บริการและการดูแลผู้ป่วย
+   ภายในชุมชน Roblox Roleplay
+  </p>
+
+  <div class="hero-actions">
+   <button class="btn light" onclick="showPage('rules')">
+    อ่านกฎระเบียบ →
+   </button>
+   <button class="btn hero-outline" onclick="showPage('guide')">
+    คู่มือการรักษา →
+   </button>
+  </div>
+ </div>
+
+ <div class="hero-visual">
+  <div class="hero-orbit"></div>
+  <div class="hero-cross">✚</div>
+  <div class="hero-label">CARE • SERVICE • PROFESSIONALISM</div>
+ </div>
+</div>
+
+
+ <div class="section-head">
+  <div>
+   <h2>บริการข้อมูลหน่วยงาน</h2>
+   <p>ศูนย์รวมข้อมูลสำคัญสำหรับบุคลากรและสมาชิกในชุมชน</p>
+  </div>
+ </div>
+
+ <div class="grid">
+
+ 
+<article class="card">
+  <div class="iconbox">▤</div>
+  <h3>กฎระเบียบแพทย์</h3>
+  <p>ศึกษาข้อบังคับ วินัย และแนวทางการปฏิบัติตนของบุคลากรทางการแพทย์</p>
+  <button class="btn outline small" onclick="showPage('rules-doctor')">
+    เปิดอ่าน →
+  </button>
+</article>
+
+<article class="card">
+  <div class="iconbox">♙</div>
+  <h3>กฎระเบียบประชาชน</h3>
+  <p>ศึกษาข้อปฏิบัติและระเบียบการใช้บริการของประชาชนภายในโรงพยาบาล</p>
+  <button class="btn outline small" onclick="showPage('rules-citizen')">
+    เปิดอ่าน →
+  </button>
+</article>
+
+
+  <article class="card">
+   <div class="iconbox">✚</div>
+   <h3>คู่มือการรักษา</h3>
+   <p>เรียนรู้ขั้นตอนการรับแจ้งเหตุ การช่วยเหลือ และการดูแลผู้ป่วย</p>
+   <button class="btn outline small" onclick="showPage('guide')">
+    เปิดอ่าน →
+   </button>
+  </article>
+
+  <article class="card">
+   <div class="iconbox">♙</div>
+   <h3>บุคลากร</h3>
+   <p>ข้อมูลทีมงาน ตำแหน่ง และโครงสร้างบุคลากรภายในหน่วยงาน</p>
+   <button class="btn outline small" onclick="showPage('staff')">
+    เปิดอ่าน →
+   </button>
+  </article>
+
+ </div>
+
+ <div class="section-head">
+  <div>
+   <h2>ข่าวประชาสัมพันธ์</h2>
+   <p>ติดตามข่าวสารและประกาศสำคัญจากหน่วยงาน</p>
+  </div>
+ </div>
+
+ <div id="announcements">
+  <article class="notice">
+   <small>WELCOME • MEDICAL DEPARTMENT</small>
+   <h3>ยินดีต้อนรับเข้าสู่หน่วยงานแพทย์</h3>
+   <p>
+    ยินดีต้อนรับเข้าสู่เว็บไซต์ MEDICAL DEPARTMENT
+    เว็บไซต์นี้จัดทำขึ้นเพื่อเป็นศูนย์กลางในการรวบรวมข้อมูล
+    กฎระเบียบ คู่มือการปฏิบัติงาน และข่าวประชาสัมพันธ์
+    สำหรับบุคลากรและสมาชิกในชุมชน Roblox Roleplay
+   </p>
+  </article>
+ </div>
+
+</section>
+
+
+
+
+
+<section class="page" id="rules-doctor">
+
+  <div class="page-title">
+    <div class="eyebrow">01 / MEDICAL STAFF</div>
+    <h1>กฎระเบียบแพทย์</h1>
+    <p>ข้อปฏิบัติและจรรยาบรรณสำหรับบุคลากรทางการแพทย์</p>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 01</span>
+    <h2>การเข้าเวรและการปฏิบัติหน้าที่</h2>
+    <ol>
+      <li>เมื่อแพทย์เข้าเวรและได้รับแจ้งเคส ต้องใช้รถของหน่วยงานในการปฏิบัติหน้าที่ หากใช้รถส่วนตัวโดยไม่มีเหตุจำเป็น จะได้รับใบเตือนและพักงาน 3 วัน</li>
+      <li>แพทย์ที่กำลังปฏิบัติหน้าที่ ห้ามรับหรือพาบุคคลทั่วไปขึ้นรถระหว่างเข้าเวร ฝ่าฝืนพักงาน 3 วัน</li>
+      <li>แพทย์ต้องปฏิบัติหน้าที่อย่างน้อยวันละ 2 ชั่วโมง และสามารถลาได้ไม่เกิน 3 วันต่อสัปดาห์</li>
+      <li>หากไม่แจ้งลาหรือแจ้งธุระส่วนตัว จะถือว่าขาดงาน หากขาดงานติดต่อกัน 3 วัน จะพิจารณาให้ออกจากหน่วยงาน</li>
+      <li>ห้าม AFK ระหว่างปฏิบัติหน้าที่เกิน 10 นาที หากมีความจำเป็นต้อง AFK ต้องแจ้งให้ประชาชนทราบอย่างชัดเจน</li>
+      <li>แพทย์ต้องรับผิดชอบเคสที่ได้รับมอบหมาย ห้ามเพิกเฉยหรือละเลยเคสโดยไม่มีเหตุอันสมควร</li>
+      <li>หากไม่สามารถเข้ารับเคสหรือปฏิบัติหน้าที่ได้ ต้องแจ้งแพทย์คนอื่นหรือผู้บังคับบัญชาเพื่อให้ดำเนินการต่อ</li>
+      <li>หากพบผู้เสียชีวิตอยู่ตรงหน้าในขณะเข้าเวร ให้รีบเข้าช่วยเหลือโดยเร็วที่สุด</li>
+    </ol>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 02</span>
+    <h2>การใช้รถและเครื่องแบบหน่วยงาน</h2>
+    <ol>
+      <li>ห้ามนำรถของหน่วยงานไปใช้ส่วนตัวนอกเวลาเข้าเวร และห้ามให้บุคคลทั่วไปหรือแก๊งค์นำรถของหน่วยงานไปขับ ฝ่าฝืนพักงานทันที 3 วัน</li>
+      <li>ห้ามสวมชุดหน่วยงานนอกเวลาปฏิบัติหน้าที่ หรือสวมชุดหน่วยงานไปร่วมกิจกรรมภายในเมือง ยกเว้นกิจกรรม AIRDROP ฝ่าฝืนได้รับใบเตือนและพักงาน 3 วัน</li>
+    </ol>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 03</span>
+    <h2>ข้อห้ามและจรรยาบรรณ</h2>
+    <ol>
+      <li>หน่วยแพทย์ห้ามเข้าไปมีส่วนเกี่ยวข้องกับแก๊งค์หรือประชาชนในเรื่องผลประโยชน์หรือการแสวงหากำไร หากตรวจพบอาจพิจารณาให้ออกจากหน่วยงานทันที</li>
+      <li>แพทย์ห้ามมีส่วนร่วมกับงานผิดกฎหมายหรืองานด้านมืดทุกรูปแบบ เช่น การขับรถหนีหรือโดยสารไปกับผู้ที่กำลังทำงานด้านมืด</li>
+      <li>หากมีเคสแจ้งเข้ามาในพื้นที่งานด้านมืด แพทย์สามารถเข้าไปช่วยเหลือผู้บาดเจ็บได้ แต่ห้ามเข้าร่วมกิจกรรมหรืองานด้านมืดโดยเด็ดขาด</li>
+      <li>ขณะปฏิบัติหน้าที่ ห้ามเข้าเขต RED REBEL เพียงลำพังโดยไม่มีเหตุจำเป็น ยกเว้นกรณีมีเคสแจ้งเข้ามา สามารถเข้าไปชุบชีวิตหรือรักษาผู้บาดเจ็บได้ และต้องออกจากพื้นที่ทันทีเมื่อดำเนินการเสร็จสิ้น</li>
+      <li>แพทย์ต้องใช้คำพูดสุภาพและควบคุมอารมณ์ขณะปฏิบัติหน้าที่ หากมีการร้องเรียน อาจได้รับโทษพักงาน 3 วัน หรือพิจารณาให้ออกจากหน่วยงานในกรณีร้ายแรง</li>
+      <li>ห้ามเปิดเผยข้อมูลภายในของหน่วยงานให้บุคคลภายนอกทราบ ฝ่าฝืนพักงาน 3 วัน</li>
+      <li>แพทย์ต้องให้บริการประชาชนอย่างเท่าเทียม ห้ามเลือกปฏิบัติจากความสนิทสนม สถานะ หรือสังกัดแก๊งค์</li>
+      <li>ห้ามใช้อำนาจหรือตำแหน่งหน้าที่เพื่อข่มขู่ กดดัน หรือแสวงหาผลประโยชน์ให้ตนเองหรือผู้อื่น</li>
+      <li>หากเกิดข้อผิดพลาดระหว่างปฏิบัติหน้าที่ ต้องรายงานผู้บังคับบัญชาเพื่อพิจารณาและดำเนินการแก้ไข</li>
+    </ol>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 04</span>
+    <h2>การลาออกจากหน่วยงาน</h2>
+    <ol>
+      <li>หากต้องการลาออกจากหน่วยงาน ต้องแจ้งให้ผู้อำนวยการแพทย์ทราบก่อนทุกครั้ง</li>
+    </ol>
+  </div>
+
+  <p class="help">หมายเหตุ: กฎระเบียบนี้ใช้สำหรับบุคลากรทางการแพทย์ทุกระดับ</p>
+
+</section>
+
+<section class="page" id="rules-citizen">
+
+  <div class="page-title">
+    <div class="eyebrow">02 / CITIZEN POLICY</div>
+    <h1>กฎระเบียบประชาชน</h1>
+    <p>กฎและข้อปฏิบัติของประชาชนต่อแพทย์และโรงพยาบาล</p>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 01</span>
+    <h2>การรับบริการทางการแพทย์</h2>
+    <ol>
+      <li>หากประชาชนเรียกแพทย์เพื่อเข้ารักษาหรือชุบชีวิต ห้ามชุบชีวิตตัวเองหรือให้บุคคลอื่นชุบชีวิต หากฝ่าฝืนจะต้องชำระค่ารักษาเป็น 2 เท่าของราคาปกติ และได้รับใบเหลือง</li>
+      <li>หากต้องการรับการฉีดยา ต้องแจ้งแพทย์ให้ทราบก่อนทุกครั้ง หากไม่แจ้ง แพทย์จะไม่ดำเนินการฉีดยาให้</li>
+      <li>ห้ามเคลื่อนย้ายร่างผู้บาดเจ็บหรือขัดขวางการปฏิบัติหน้าที่ของแพทย์ ฝ่าฝืนปรับ 500,000 และได้รับใบเหลือง</li>
+      <li>ห้ามโทรแจ้งเคสแพทย์ในระหว่างที่กำลังมีกิจกรรมทุกประเภท หากได้รับการตักเตือนแล้วยังฝ่าฝืน ปรับ 150,000</li>
+      <li>ห้ามแจ้งเคสเล่นหรือแจ้งเคสโดยไม่มีเหตุจำเป็น หากตรวจพบจะพิจารณาลงโทษตามความเหมาะสม</li>
+      <li>ห้ามแจ้งเหตุเท็จ แอบอ้างว่ามีผู้บาดเจ็บ หรือสร้างสถานการณ์เท็จเพื่อเรียกแพทย์ ฝ่าฝืนปรับ 200,000 และได้รับใบเหลือง</li>
+      <li>ประชาชนต้องให้ความร่วมมือและปฏิบัติตามคำแนะนำของแพทย์ระหว่างการรักษา</li>
+      <li>ห้ามแอบอ้างเป็นผู้ป่วย หรือใช้สิทธิ์การรักษาของบุคคลอื่นโดยไม่ได้รับอนุญาต</li>
+    </ol>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 02</span>
+    <h2>ความปลอดภัยและระเบียบภายในโรงพยาบาล</h2>
+    <ol start="9">
+      <li>เมื่อแพทย์เข้าไปปฏิบัติหน้าที่ในพื้นที่ใด ประชาชนต้องหยุดการต่อสู้จนกว่าแพทย์จะรักษาเสร็จและออกจากพื้นที่ จึงจะสามารถดำเนินกิจกรรมต่อได้ ฝ่าฝืนปรับ 150,000</li>
+      <li>ห้ามทะเลาะวิวาท ก่อความวุ่นวาย หรือแสดงพฤติกรรมไม่เหมาะสมภายในโรงพยาบาล ฝ่าฝืนปรับ 200,000 และได้รับใบเหลือง</li>
+      <li>ห้ามชักอาวุธภายในโรงพยาบาลหรือบริเวณต่อหน้าแพทย์ แพทย์จะตักเตือน 1 ครั้ง หากยังฝ่าฝืนจะถูกปรับหรือขึ้นบัญชีดำตามระเบียบ ปรับ 150,000</li>
+      <li>ห้ามแต่งกายเลียนแบบแพทย์ หรือแต่งกายให้บุคคลอื่นเข้าใจผิดว่าเป็นบุคลากรทางการแพทย์ ฝ่าฝืนปรับ 100,000</li>
+      <li>ห้ามจอดรถกีดขวางทางเข้า-ออกหรือบริเวณด้านหน้าโรงพยาบาล และห้ามขโมยรถของหน่วยงานแพทย์ ฝ่าฝืนปรับ 150,000</li>
+      <li>ห้ามส่งเสียงดังหรือสร้างความเดือดร้อนบริเวณหน้าโรงพยาบาล เช่น เปิดลำโพง ตะโกนใส่ไมค์ หรือใช้ไมค์บูสต์เสียง ฝ่าฝืนปรับ 150,000 และได้รับใบเหลือง</li>
+      <li>ห้ามกีดขวาง แทรกแซง หรือรบกวนการรักษาผู้ป่วยรายอื่น รวมถึงขัดขวางการปฏิบัติหน้าที่ของแพทย์</li>
+    </ol>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">หมวด 03</span>
+    <h2>มารยาทและข้อห้ามสำหรับประชาชน</h2>
+    <ol start="16">
+      <li>ห้ามทำร้าย ข่มขู่ ดูหมิ่น หรือเหยียดหยามบุคลากรทางการแพทย์ ฝ่าฝืนได้รับใบเหลือง</li>
+      <li>ประชาชนและสมาชิกแก๊งค์ต้องใช้คำพูดสุภาพกับแพทย์ หากฝ่าฝืนจะถูกปรับและดำเนินการตามกฎของเมือง พร้อมได้รับใบเหลือง</li>
+      <li>ห้ามประชาชนจำหน่ายยาและ AED ในราคาที่ต่ำกว่าอัตราที่แพทย์กำหนด ฝ่าฝืนปรับ 250,000 และได้รับใบเหลือง</li>
+    </ol>
+  </div>
+
+  <div class="page-title">
+    <div class="eyebrow">03 / DISCIPLINARY ACTION</div>
+    <h2>บทลงโทษและการพิจารณาความผิด</h2>
+    <p>แนวทางการดำเนินการเมื่อมีการฝ่าฝืนกฎระเบียบ</p>
+  </div>
+
+  <div class="content-card">
+    <span class="tag">บทลงโทษทั่วไป</span>
+    <h2>มาตรการดำเนินการ</h2>
+    <ul>
+      <li><strong>ใบเหลือง:</strong> ใช้บันทึกการกระทำผิดของประชาชนตามระเบียบหน่วยงาน</li>
+      <li><strong>พักงาน:</strong> ใช้กับบุคลากรทางการแพทย์ที่ฝ่าฝืนกฎระเบียบตามระดับความผิด</li>
+      <li><strong>ขึ้นบัญชีดำ:</strong> จำกัดสิทธิ์การใช้บริการของหน่วยงานตามข้อกำหนด</li>
+      <li><strong>การอุทธรณ์:</strong> ผู้ที่ได้รับโทษสามารถยื่นเรื่องต่อผู้มีอำนาจของหน่วยงานเพื่อขอพิจารณาได้</li>
+    </ul>
+    <p>หมายเหตุ: จำนวนใบเหลือง ระยะเวลาพักงาน และระยะเวลาการขึ้นบัญชีดำ ให้เป็นไปตามประกาศของหน่วยงาน</p>
+  </div>
+
+  <p class="help">หมายเหตุ: กฎระเบียบทั้งหมดเป็นข้อกำหนดสำหรับระบบ Roleplay การพิจารณาบทลงโทษให้ยึดตามข้อเท็จจริงและระเบียบของเมืองเป็นหลัก</p>
+
+</section>
+
+
+
+
+<section class="page" id="guide">
+ <div class="page-title"><div class="eyebrow">MEDICAL HANDBOOK</div><h1>คู่มือการปฏิบัติงานและการรักษา</h1><p>แนวทาง Roleplay สำหรับเจ้าหน้าที่แพทย์ภายในเกมเท่านั้น</p></div>
+ <div class="content-card"><span class="tag">ขั้นตอน 01</span><h2>รับแจ้งเหตุ</h2><ol><li>รับข้อมูลสถานที่และลักษณะเหตุการณ์จากผู้แจ้ง</li><li>ยืนยันจุดเกิดเหตุและประสานทีมที่เกี่ยวข้อง</li><li>เตรียมอุปกรณ์และยานพาหนะตามบทบาทในเกม</li></ol></div>
+ <div class="content-card"><span class="tag">ขั้นตอน 02</span><h2>เข้าถึงผู้ป่วย</h2><ol><li>แนะนำตัวในบทบาทเจ้าหน้าที่แพทย์</li><li>สอบถามอาการและตรวจสอบสถานการณ์ตามระบบ Roleplay ของเซิร์ฟเวอร์</li><li>คำนึงถึงความปลอดภัยของพื้นที่ก่อนเริ่มบทบาทการช่วยเหลือ</li></ol></div>
+ <div class="content-card"><span class="tag">ขั้นตอน 03</span><h2>ดำเนินการช่วยเหลือในเกม</h2><ol><li>ใช้คำสั่งหรือ Animation ทางการแพทย์ที่เซิร์ฟเวอร์กำหนด</li><li>สื่อสารกับผู้ป่วยและผู้ร่วมเหตุการณ์อย่างเหมาะสม</li><li>ประสานการนำส่งโรงพยาบาลตามกติกาของเมือง</li></ol></div>
+ <div class="content-card"><span class="tag">ขั้นตอน 04</span><h2>สรุปและบันทึกเหตุการณ์</h2><ol><li>แจ้งผลการปฏิบัติงานแก่ผู้รับผิดชอบ</li><li>บันทึกข้อมูลเหตุการณ์ตามแบบฟอร์มของหน่วยงาน</li><li>เก็บอุปกรณ์และเตรียมพร้อมสำหรับภารกิจถัดไป</li></ol></div>
+ <div class="content-card"><h2>ข้อควรทราบ</h2><p>คู่มือนี้เป็นแนวทางการแสดงบทบาทสมมติใน Roblox เท่านั้น ไม่ใช่คำแนะนำทางการแพทย์สำหรับเหตุฉุกเฉินในชีวิตจริง หากเกิดเหตุฉุกเฉินจริงให้ติดต่อบริการฉุกเฉินในพื้นที่</p></div>
+</section>
+
+
+<section class="page" id="staff">
+ <div class="page-title">
+  <div class="eyebrow">OUR TEAM</div>
+  <h1>รายชื่อบุคลากรทางการแพทย์</h1>
+  <p>ทำเนียบบุคลากร MEDICAL DEPARTMENT</p>
+ </div>
+
+ <div class="staff-grid" id="staffGrid">
+
+  <!-- DIRECTOR -->
+  <article class="staff">
+   <div class="avatar"><img src="images/zeenia.jpeg" alt="Zeenia Missyouu"></div>
+   <h3>Zeenia Missyouu</h3>
+   <p>ผู้อำนวยการแพทย์</p>
+   <span class="tag">DIRECTOR</span>
+  </article>
+
+  <!-- SENIOR DOCTORS -->
+  <article class="staff">
+   <div class="avatar"><img src="images/jin.jpeg" alt="Kurosawa Jin"></div>
+   <h3>Kurosawa Jin</h3>
+   <p>แพทย์ชำนาญการ</p>
+   <span class="tag">SENIOR DOCTOR</span>
+  </article>
+
+  <article class="staff">
+   <div class="avatar"><img src="images/sora.jpeg" alt="Sora WN"></div>
+   <h3>Sora WN</h3>
+   <p>แพทย์ชำนาญการ</p>
+   <span class="tag">SENIOR DOCTOR</span>
+  </article>
+
+  <!-- MEDICAL STUDENTS -->
+  <article class="staff">
+   <div class="avatar"><img src="images/dozo.jpeg" alt="Dozo Nova"></div>
+   <h3>Dozo Nova</h3>
+   <p>นักเรียนแพทย์</p>
+   <span class="tag">MEDICAL STUDENT</span>
+  </article>
+
+  <article class="staff">
+   <div class="avatar"><img src="images/jastin.jpeg" alt="Jastin Shark"></div>
+   <h3>Jastin Shark</h3>
+   <p>นักเรียนแพทย์</p>
+   <span class="tag">MEDICAL STUDENT</span>
+  </article>
+
+  <article class="staff">
+   <div class="avatar"><img src="images/luca.jpeg" alt="Luca Zeraphine"></div>
+   <h3>Luca Zeraphine</h3>
+   <p>นักเรียนแพทย์</p>
+   <span class="tag">MEDICAL STUDENT</span>
+  </article>
+
+ </div>
+</section>
+
+
+</main>
+<footer><strong>✚ MEDICAL DEPARTMENT</strong><p>ROBLOX ROLEPLAY • COMMUNITY WEBSITE</p><p>เว็บไซต์ชุมชนที่ไม่เป็นทางการและไม่มีความเกี่ยวข้องกับ Roblox Corporation</p></footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ document.getElementById('mainNav').classList.remove('open');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleMenu(){document.getElementById('mainNav').classList.toggle('open')}
+</script>
+</body>
+</html>
